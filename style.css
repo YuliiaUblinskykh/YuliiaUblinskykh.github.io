@@ -3996,3 +3996,54 @@ body.booking-open {
 .offer-document .offer-contact-link:hover {
   color: var(--olive);
 }
+
+/* Hero event time */
+.hero .event-details {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.hero .event-details > span {
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .hero .event-details {
+    font-size: clamp(15px, 4vw, 20px);
+    column-gap: 10px;
+  }
+}
+@media (max-width: 400px) {
+  .hero .event-details .detail-divider {
+    display: none;
+  }
+  .hero .event-details > span:last-child {
+    flex-basis: 100%;
+  }
+}
+
+/* Compact venue information */
+.hero .event-details > .hero-location { white-space: normal; min-width: 0; }
+.hero-location small { display: block; font: 400 13px/1.5 Lato, Arial, sans-serif; letter-spacing: 0; margin-top: 3px; }
+.hero .event-details { align-items: center; }
+.faq-venue-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; max-width: 560px; }
+.faq-venue-photos figure { margin: 0; min-width: 0; }
+.faq-venue-photos img { display: block; width: 100%; height: auto; }
+.faq-venue-photos figcaption { font-size: 12px; margin-top: 5px; }
+.closing-venue { font-size: 13px; line-height: 1.6; }
+.closing-venue p { margin: 0 0 10px; }
+.closing-venue__map { display: inline-block; border: 1px solid currentColor; padding: 9px 13px; font-size: 12px; text-align: center; }
+.closing-venue__map:hover { color: #d5f08d; }
+@media (max-width: 700px) { .hero .event-details > .hero-location { flex-basis: 100%; } .hero .event-details > .detail-divider:nth-of-type(4) { display: none; } }
+@media (max-width: 480px) { .faq-venue-photos { grid-template-columns: 1fr; } }
+
+/* Location layout: separate hero row and closing copy. */
+.hero .event-details > .hero-location {
+  flex: 0 0 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+.closing__copy { min-width: 0; max-width: 480px; }
+.closing__copy .closing-venue { margin-top: 24px; }
+.closing__copy .closing-venue p { font-size: 14px; line-height: 1.6; margin: 0 0 12px; }
+.closing__copy .closing-venue__map { max-width: 100%; white-space: normal; }
